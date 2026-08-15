@@ -53,7 +53,6 @@ export class DatabaseError extends AppError {
   }
 }
 
-
 // Rate Limiting Error (if user exceeds API limits)
 export class RateLimitError extends AppError {
   constructor(message: "Too many requests, please try again later") {

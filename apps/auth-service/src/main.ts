@@ -2,8 +2,6 @@ import express, { Express } from "express";
 import cors from "cors";
 import { errorMiddleware } from "../../../packages/error-handler/error-middleware";
 
-// import {errorMiddleware} from "../../../packages/error-handler/error-middleware";
-
 const port = process.env.PORT ? Number(process.env.PORT) : 5001;
 
 const app: Express = express();
