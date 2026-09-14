@@ -1,5 +1,8 @@
 import { NextFunction, Request, Response } from "express";
-import { validateRegistrationData } from "../utils/auth.helper";
+import {
+  checkOtpRestrictions,
+  validateRegistrationData,
+} from "../utils/auth.helper";
 import prisma from "../../../../packages/libs/prisma";
 import { ValidationError } from "../../../../packages/error-handler";
 
@@ -16,7 +19,9 @@ export const userRegistration = async (
     const existingUser = await prisma.users.findUnique({ where: email });
 
     if (existingUser) {
-      throw next(new ValidationError("User already exists with this email"));
+      return next(new ValidationError("User already exists with this email"));
     }
+
+    await checkOtpRestrictions(email, next);
   } catch (error) {}
 };
